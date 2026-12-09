@@ -496,8 +496,51 @@ body.home-active .intro-inner{width:100%}}
 .unity-label{white-space:nowrap;color:#191919;font-weight:750}.unity-label .mark{margin-right:.18em}#story .job-skills p strong {color:#453a32;background:#f3ebe1;box-decoration-break:clone}#home .intro-summary{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#65584d;line-height:1.52;letter-spacing:-.025em;font-size:clamp(15px,1.4vw,19px);word-break:keep-all}
 #home .intro-summary span,#home .intro-summary strong{display:block}
 #home .intro-summary strong{padding-left:clamp(12px,2.1vw,34px);font-family:Georgia,"Batang","AppleMyungjo",serif;color:#46392e;font-size:1.1em;font-weight:700}
-@media(max-width:670px){#home .intro-summary strong{padding-left:6px}}</style>
-</head>
+@media(max-width:670px){#home .intro-summary strong{padding-left:6px}}@media print {
+ @page :first { margin:0 }
+ #home .home-intro{padding:8mm 13mm}
+ #home .intro-inner{grid-template-columns:1fr 37mm;grid-template-rows:auto;grid-template-areas:"name photo";gap:8mm}
+ #home .portrait-frame{width:34mm}
+ #home h1{font-size:36pt;margin:1mm 0}
+ #home .intro-summary{font-size:12pt}
+ #home .intro-contacts{font-size:9pt;line-height:1.35;margin-top:2mm;gap:0}
+ #home .landing{display:block;padding:5mm 13mm}
+ #home .section-head{margin-bottom:2mm}
+ #home .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}
+ #home .card-cover{height:46mm;aspect-ratio:auto}
+ #home .card-copy{padding:2mm 3mm}
+ #home .card-copy h3,#home .card-copy p{margin:0}
+}</style>
+<style>
+.print-gallery { display:none }
+@media print {
+ @page portfolio { size:A4 landscape; margin:0 }
+ #home .home-intro{padding:8mm 10mm}
+ #home .intro-inner{grid-template-columns:1fr 45mm}
+ #home .portrait-frame{width:45mm}
+ #home .landing{width:100%;max-width:none;padding:5mm 8mm}
+ #home .section-head{margin-bottom:3mm}
+ #home .card-cover{height:73mm}
+ #home .card-copy{padding:3mm 4mm}
+ #work{page:portfolio}
+ #work>.hero,#work>.catalog{display:none!important}
+ #work .print-gallery{display:block}
+ .print-selection{height:209mm;break-inside:avoid;box-sizing:border-box}
+ .print-selection+.print-selection{break-before:page}
+ #work .print-selection .hero-panel{height:98mm;min-height:0;color:white}
+ .print-selection .hero-content{width:100%;max-width:none;margin:0;padding:6mm 13mm}
+ .print-selection h2{font-size:39pt;line-height:1.05;margin:3mm 0}
+ #work .print-selection .hero-action{display:inline-flex!important;background:#f4e3ce;color:#49372b;padding:2.7mm 5mm;margin-top:2mm}
+ .print-tabs{display:flex;background:#29221e;color:white;padding:0 7mm}
+ .print-tabs a{flex:1;padding:3.2mm 2mm;border-bottom:1mm solid transparent;text-align:center;text-decoration:none;font-weight:bold;color:inherit}
+ .print-tabs a[aria-current]{background:#483f38;border-color:#e3c9ab}
+ #work .print-selection .catalog{margin:0;width:100%;max-width:none;min-height:0;padding:4mm 7mm}
+ .print-selection .catalog h1{font-size:21pt;margin:0 0 3mm}
+ .print-selection .catalog .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm}
+ .print-selection .card-cover{height:34mm;aspect-ratio:auto}
+ .print-selection .card-copy{padding:2mm 3mm}
+}
+</style></head>
 <body class="layout-sidebar">
   <a class="skip-link" href="#main-content">본문으로 이동</a>
   <header class="site-nav">
@@ -512,8 +555,8 @@ body.home-active .intro-inner{width:100%}}
       <a href="#story">자기소개서</a>
     </nav>
     <div class="nav-contact"><a class="home-shortcut" href="#home">← 홈으로 가기</a>
-      <a href="https://github.com/HaJaeHeon"><i class="mark mark-git" aria-hidden="true"></i>GitHub <span aria-hidden="true">↗</span></a>
-      <a class="rail-contact" href="https://www.youtube.com/@HaJaeHeon-u1b"><i class="mark mark-yt" aria-hidden="true"></i>YouTube <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/HaJaeHeon" target="_blank" rel="noopener"><i class="mark mark-git" aria-hidden="true"></i>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="rail-contact" href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener"><i class="mark mark-yt" aria-hidden="true"></i>YouTube <span aria-hidden="true">↗</span></a>
       
     </div>
   </header>
@@ -524,8 +567,8 @@ body.home-active .intro-inner{width:100%}}
 <div class="intro-inner"><div class="intro-name-block"><p class="intro-role"><span class="unity-label"><i class="mark mark-unity" aria-hidden="true"></i>Unity</span> 클라이언트 프로그래머</p>
 <h1 id="intro-name">하재헌</h1>
 <p class="intro-summary"><span>플레이어가 게임을 마친 뒤에도</span> <strong>떠올릴 수 있는 순간을 만들고 싶습니다.</strong></p>
-<div class="intro-contacts"><a href="https://github.com/HaJaeHeon"><b><i class="mark mark-git" aria-hidden="true"></i>GitHub</b><span>github.com/HaJaeHeon</span></a>
-<a href="https://www.youtube.com/@HaJaeHeon-u1b"><b><i class="mark mark-yt" aria-hidden="true"></i>YouTube</b><span>youtube.com/@HaJaeHeon-u1b</span></a>
+<div class="intro-contacts"><a href="https://github.com/HaJaeHeon" target="_blank" rel="noopener"><b><i class="mark mark-git" aria-hidden="true"></i>GitHub</b><span>github.com/HaJaeHeon</span></a>
+<a href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener"><b><i class="mark mark-yt" aria-hidden="true"></i>YouTube</b><span>youtube.com/@HaJaeHeon-u1b</span></a>
 <a href="mailto:gkwogjs65@gmail.com"><b><i class="mark mark-mail" aria-hidden="true"></i>이메일</b><span>gkwogjs65@gmail.com</span></a></div></div>
 <div class="portrait-frame" aria-hidden="true"></div></div></section>
 
@@ -759,8 +802,8 @@ body.home-active .intro-inner{width:100%}}
   </main>
 
   <footer class="site-footer"><nav class="gallery-contact" aria-label="홈 및 개인 연락처"><a class="home-shortcut" href="#home">← 홈으로 가기</a>
-      <a href="https://github.com/HaJaeHeon"><i class="mark mark-git" aria-hidden="true"></i>GitHub <span aria-hidden="true">↗</span></a>
-      <a href="https://www.youtube.com/@HaJaeHeon-u1b"><i class="mark mark-yt" aria-hidden="true"></i>YouTube <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/HaJaeHeon" target="_blank" rel="noopener"><i class="mark mark-git" aria-hidden="true"></i>GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener"><i class="mark mark-yt" aria-hidden="true"></i>YouTube <span aria-hidden="true">↗</span></a>
       
     </nav>
     <div class="container">
@@ -823,5 +866,40 @@ function galleryRoute(){
 }
 galleryRoute();addEventListener('hashchange',galleryRoute);
 </script>
-</body>
+<script>
+(() => {
+ const work = document.getElementById('work');
+ const panels = Array.from(work.querySelectorAll('.hero-panel'));
+ const catalog = work.querySelector('.catalog');
+ const gallery = document.createElement('div');
+ gallery.className = 'print-gallery';
+ for (const [index, panel] of panels.entries()) {
+   const page = document.createElement('section');
+   page.className = 'print-selection';
+   page.id = 'print-feature-' + (index + 1);
+   const banner = panel.cloneNode(true);
+   for (const attr of ['id','hidden','role','aria-labelledby']) banner.removeAttribute(attr);
+   const nav = document.createElement('nav');
+   nav.className = 'print-tabs';
+   panels.forEach((item, n) => {
+     const link = document.createElement('a');
+     link.href = '#print-feature-' + (n + 1);
+     link.textContent = item.querySelector('h1,h2').textContent;
+     if (index === n) link.setAttribute('aria-current','page');
+     nav.append(link);
+   });
+   const cards = catalog.cloneNode(true);
+   cards.removeAttribute('id');
+   cards.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+   cards.querySelectorAll('[aria-labelledby]').forEach(el => el.removeAttribute('aria-labelledby'));
+   const heading = banner.querySelector('h1,h2');
+   const title = document.createElement('h2');
+   title.textContent = heading.textContent;
+   heading.replaceWith(title);
+   page.append(banner,nav,cards);
+   gallery.append(page);
+ }
+ work.append(gallery);
+})();
+</script></body>
 </html>
