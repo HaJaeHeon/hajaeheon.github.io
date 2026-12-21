@@ -2304,9 +2304,6 @@ IEnumerator WaitShoot(GameType currentType)
       <a href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener"><i class="mark mark-yt" aria-hidden="true"></i>YouTube <span aria-hidden="true">↗</span></a>
       
     </nav>
-    <div class="container">
-      <button type="button" id="print-site">PDF 저장</button>
-    </div>
   </footer>
 
   <script>
@@ -2351,7 +2348,6 @@ IEnumerator WaitShoot(GameType currentType)
 
     addEventListener('hashchange', updateNavigation);
     updateNavigation();
-    document.getElementById('print-site').addEventListener('click', () => window.print());
   
 function galleryRoute(){
   const target=document.getElementById(location.hash.slice(1));
@@ -2409,152 +2405,7 @@ galleryRoute();addEventListener('hashchange',galleryRoute);
 .local-editor{flex-wrap:wrap;max-width:calc(100vw - 32px)}
 .image-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px;font:14px system-ui;color:#42352a}
 .image-controls label{display:inline-flex;align-items:center;gap:4px}.image-controls input{width:85px}</style>
-<script>
-(() => {
- if (location.protocol !== 'file:') return;
- const bar = document.createElement('aside');
- bar.className = 'local-editor';
- bar.setAttribute('aria-label','로컬 파일 편집');
- bar.innerHTML = '<button type="button" aria-pressed="false">내용 편집</button><button type="button" hidden>HTML 저장</button><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>';
- document.body.append(bar);
- const [toggle, save] = bar.querySelectorAll('button');
- const picker = bar.querySelector('input');
- let editing = false, dirty = false, selectedImage;
- const markDirty = () => { dirty = true; save.hidden = false; };
- const controls = document.createElement('div');
- controls.className = 'image-controls';
- controls.hidden = true;
- controls.innerHTML = `
-   <label>너비 <input type="range" min="5" max="300" step="1"><output></output></label>
-   <label>높이 <input type="range" min="10" max="3000" step="1"><output></output></label>
-   <label><input type="checkbox" checked>비율 잠금</label>
-   <label>이 사례의 배치 <select><option value="">기본</option><option value="1">1열</option><option value="2">2열</option><option value="3">3열</option></select></label><button type="button">이미지 교체</button>
-   <button type="button" data-reset-size>크기 초기화</button>`;
- bar.append(controls);
- const [widthControl, heightControl] = controls.querySelectorAll('input[type=range]');
- const [widthLabel, heightLabel] = controls.querySelectorAll('output');
- const lock = controls.querySelector('input[type=checkbox]');
- const columns = controls.querySelector('select');
- function syncSize() {
-   if (!selectedImage) return;
-   const rect = selectedImage.getBoundingClientRect();
-   const available = selectedImage.closest('figure').clientWidth;
-   if (!available || !rect.height) return;
-   const width = Math.round(rect.width * 100 / available);
-   const height = Math.round(rect.height);
-   widthControl.max = Math.max(300, width);
-   heightControl.max = Math.max(3000, height);
-   widthControl.value = width;
-   heightControl.value = height;
-   widthLabel.textContent = width + '%';
-   heightLabel.textContent = height + 'px';
- }
- const sizeObserver = new ResizeObserver(syncSize);
- function selectImage(img) {
-   sizeObserver.disconnect();
-   selectedImage?.removeAttribute('data-selected-image');
-   selectedImage = img;
-   img.dataset.selectedImage = '';
-   lock.checked = !img.hasAttribute('data-height');
-   columns.value = img.closest('.pom-gallery').dataset.columns || '';
-   controls.hidden = false;
-   syncSize();
-   sizeObserver.observe(img);
-   sizeObserver.observe(img.closest('figure'));
- }
- function resizeImage(axis) {
-   const img = selectedImage;
-   const available = img.closest('figure').clientWidth;
-   if (!available || !img.naturalWidth) return;
-   const rect = img.getBoundingClientRect();
-   let percent = axis === 'width' ? Number(widthControl.value) : rect.width * 100 / available;
-   let height = axis === 'height' ? Number(heightControl.value) : rect.height;
-   if (lock.checked && axis === 'height') {
-     percent = height * img.naturalWidth * 100 / (img.naturalHeight * available);
-   }
-   img.dataset.manualSize = '';
-   img.dataset.width = percent;
-   img.style.setProperty('--image-width', percent + '%');
-   if (lock.checked) {
-     delete img.dataset.height;
-     img.style.removeProperty('--image-height');
-   } else {
-     img.dataset.height = height;
-     img.style.setProperty('--image-height', height + 'px');
-   }
-   syncSize();
-   markDirty();
- }
- widthControl.oninput = () => resizeImage('width');
- heightControl.oninput = () => resizeImage('height');
- lock.onchange = () => resizeImage('lock');
- controls.querySelector('[data-reset-size]').onclick = () => {
-   const img = selectedImage;
-   for (const key of ['width','height','manualSize']) delete img.dataset[key];
-   for (const prop of ['--image-width','--image-height']) img.style.removeProperty(prop);
-   lock.checked = true;
-   syncSize();
-   markDirty();
- };
- columns.onchange = () => {
-   const group = selectedImage.closest('.pom-gallery');
-   if (columns.value) {
-     group.dataset.columns = columns.value;
-     group.style.setProperty('--columns', columns.value);
-   } else {
-     group.removeAttribute('data-columns');
-     group.style.removeProperty('--columns');
-   }
-   markDirty();
- };
- controls.querySelector('button').onclick = () => picker.click();
- function clearMarks(root) {
-   root.querySelectorAll('[data-selected-image]').forEach(el => el.removeAttribute('data-selected-image'));
-   root.querySelectorAll('[data-edit-text]').forEach(el => {el.removeAttribute('contenteditable'); el.removeAttribute('data-edit-text');});
-   root.querySelectorAll('[data-edit-image]').forEach(el => el.removeAttribute('data-edit-image'));
- }
- toggle.onclick = () => {
-   editing = !editing;
-   toggle.textContent = editing ? '편집 마치기' : '내용 편집';
-   toggle.setAttribute('aria-pressed',String(editing));
-   save.hidden = !dirty && !editing;
-   if (!editing) { sizeObserver.disconnect(); clearMarks(document); controls.hidden=true; selectedImage=null; return; }
-   const blocks = 'h1,h2,h3,h4,p,li,dt,dd,figcaption,small,pre,.intro-summary>span,.intro-summary>strong';
-   document.querySelectorAll('main :is('+blocks+')').forEach(el => {
-     if (el.closest('.print-gallery,nav,button') || el.querySelector('a,button,'+blocks)) return;
-     el.setAttribute('contenteditable','plaintext-only');
-     el.dataset.editText = '';
-   });
-   document.querySelectorAll('.pom-gallery img').forEach(el => el.dataset.editImage = '');
- };
- document.addEventListener('input', ev => { if(ev.target.closest('[data-edit-text]')) markDirty(); });
- document.addEventListener('click', ev => {
-   if (!editing) return;
-   if (ev.target.closest('[data-edit-text]') && ev.target.closest('a')) ev.preventDefault();
-   if (ev.target.matches('[data-edit-image]')) {selectImage(ev.target);}
- },true);
- picker.onchange = async () => {
-   const file = picker.files[0], img = selectedImage;
-   if (!file) return;
-   picker.value = '';
-   if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) {alert('PNG, JPEG, WebP 또는 GIF 파일을 선택해 주세요.');return;}
-   const reader = new FileReader();
-   reader.onload = () => { img.src = reader.result; markDirty(); };
-   reader.readAsDataURL(file);
- };
- save.onclick = () => {
-   const copy = document.documentElement.cloneNode(true);
-   clearMarks(copy);
-   copy.querySelector('.local-editor').remove();
-   copy.querySelector('.print-gallery')?.remove();
-   const url = URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}));
-   const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click();
-   setTimeout(() => URL.revokeObjectURL(url),60000);
-   dirty = false;
- };
- addEventListener('beforeunload', ev => {if(dirty){ev.preventDefault(); ev.returnValue='';}});
-})();
-</script>
+
 
 <style>
 @media print{.pom-case .pom-gallery{display:grid}.pom-case .pom-gallery figure{width:100%;min-width:0}}
