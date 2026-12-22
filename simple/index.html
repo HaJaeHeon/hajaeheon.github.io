@@ -621,7 +621,6 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
  .local-editor .image-controls{max-width:100%}
 }
 </style><style>
-/* Keep each original frame visible over a softly extended backdrop. */
 #home .card-cover, #work .card-cover, #work .hero-panel, .project-detail .stage {
   --art: var(--project-art, var(--pomunculus-art));
   position: relative;
@@ -878,7 +877,6 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
 }
 </style>
 <style>
-/* 홈 하단(학력·대표 프로젝트)의 오른쪽 끝을 상단 증명사진 오른쪽 끝에 맞춤 */
 @media screen and (min-width:701px) {
   #home {--home-photo-w:clamp(144px,14vw,188px);--home-gap:clamp(22px,5vw,84px)}
   #home .portrait-frame {width:var(--home-photo-w)}
@@ -888,7 +886,6 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
 @media screen and (min-width:901px) {
   #home {--home-photo-w:clamp(130px,23vh,188px)}
 }
-/* 홈 연락처 옆 복사 버튼 */
 #home .intro-contacts {grid-template-columns:minmax(0,max-content) auto;justify-content:start;align-items:baseline}
 #home .intro-contacts a {grid-column:1}
 #home .copy-btn {grid-column:2;align-self:center;display:inline-flex;align-items:center;justify-content:center;margin-left:.5em;padding:.2em;font:inherit;font-size:1em;line-height:1;color:#73543f;background:transparent;border:1px solid #c9b6a4;border-radius:4px;cursor:pointer;white-space:nowrap}
@@ -910,7 +907,6 @@ html[data-theme=dark] #home .copy-btn.is-copied {color:#191b1e;background:#dbc8b
 }
 @media print {#home .copy-btn {display:none}}
 </style><style>
-/* [4] 포트폴리오 하위 프로젝트 목록 */
 .nav-sub{display:grid;gap:2px;margin:-2px 0 4px 12px;padding-left:8px;border-left:1px solid #e5ded3}
 .layout-sidebar .nav-links .nav-sub a{display:flex;align-items:center;gap:8px;min-height:0;padding:4px 6px;font-size:12px;font-weight:600;white-space:normal;line-height:1.25}
 .nav-sub .nav-thumb{flex:none;width:38px;height:22px;border-radius:3px;background:var(--project-art,var(--pomunculus-art)) center/cover no-repeat}
@@ -920,7 +916,6 @@ html[data-theme=dark] #home .copy-btn.is-copied {color:#191b1e;background:#dbc8b
   .nav-sub{display:flex;flex:0 0 100%;order:9;overflow-x:auto;gap:4px;margin:2px 0 0;padding:0;border:0}
   .layout-sidebar .nav-links .nav-sub a{flex:none;font-size:11px;white-space:nowrap}
 }
-/* [6] 하위 목록 접기·펼치기, 왼쪽 아래 정렬 */
 .nav-group{position:relative;display:grid}
 .nav-sub-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:transparent;color:#8a6f60;font-size:15px;cursor:pointer}
 .nav-sub-toggle:hover{background:#e6d6c8}
@@ -938,7 +933,6 @@ html[data-theme=dark] #home .copy-btn.is-copied {color:#191b1e;background:#dbc8b
 @media print{.nav-sub,.nav-sub-toggle{display:none!important}}
 </style>
 <style>
-/* [5] 포트폴리오 프로젝트 줄 */
 .project-rows{display:grid}
 .project-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:36px;border-top:1px solid var(--divider)}
 .row-stage{position:relative;aspect-ratio:1298/776;background:#111;border:1px solid var(--divider);border-radius:10px;overflow:hidden;cursor:zoom-in}
@@ -970,9 +964,7 @@ html[data-theme=dark] #home .copy-btn.is-copied {color:#191b1e;background:#dbc8b
 .row-lightbox::backdrop{background:#000d}
 .row-lightbox img{display:block;max-width:94vw;max-height:92vh}
 .row-lightbox-close{position:absolute;top:-6px;right:-6px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#222;font-size:22px;cursor:pointer}
-/* [8] itch.io 링크 아이콘 */
 .mark-itch{background-image:url("data:image/png;base64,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");border-radius:3px}
-/* [7] 자르지 않는 이미지(세로·작은 이미지) */
 .row-stage .row-slide.row-fit,.row-thumbs img.row-fit{object-fit:contain;background:#fbfaf8}
 .row-stage.fit-light .row-prev,.row-stage.fit-light .row-next{color:#5b4636;text-shadow:none}
 html[data-theme=dark] .row-stage .row-slide.row-fit,html[data-theme=dark] .row-thumbs img.row-fit{background:#191b1e}
@@ -993,13 +985,11 @@ html[data-theme=dark] .row-links a{background:#25272a;color:#ede3d8;border-color
 }
 </style>
 <style>
-/* [S3-2] simple: 왼쪽 메뉴 자리 비우기, 다크 모드 버튼 오른쪽 위로 */
 body.layout-sidebar{padding-left:0}
 #theme-switch{left:auto!important;bottom:auto!important;right:18px;top:18px}
 @media screen and (max-width:670px){#theme-switch{top:10px;right:10px}}
 </style>
 <style>
-/* [S3-7] 작은 버튼과 펼쳐지는 세로 목록 모양 (마우스 올림·키보드·누름) */
 #home .home-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media screen and (min-width:701px){#home .home-links{max-width:calc(600px + var(--home-gap) + var(--home-photo-w));margin-left:max(0px,calc((100% - 1120px) / 2))}}
 #home .home-menu{position:relative}
@@ -1045,7 +1035,6 @@ html[data-theme=dark] #home .home-menu .home-num{background:#44392f;color:#f5dfc
 }
 </style>
 <style>
-/* [S3-11] 버튼 너비를 펼쳐지는 목록 너비(340px)와 같게 맞춤 */
 @media screen and (min-width:671px){
   #home .home-menu{width:340px}
   #home .home-menu-btn{width:100%;justify-content:space-between}
@@ -1053,7 +1042,6 @@ html[data-theme=dark] #home .home-menu .home-num{background:#44392f;color:#f5dfc
 }
 </style>
 <style>
-/* [S6-2] 연락처 카드 모양 (2×2, 아이콘은 누르는 버튼처럼) */
 #home .intro-contacts.contact-cards{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;width:min(640px,100%);margin:14px 0 0;font-size:inherit;line-height:1.3;justify-content:stretch;align-items:stretch}
 #home .contact-card{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px 9px 9px;background:#fffaf4;border:1px solid #e3d3c3;border-radius:10px}
 #home .contact-cards a.contact-icon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:#f1e2d4;border:1px solid #dcc6b1;box-shadow:0 2px 0 #d6bfa8;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
@@ -1082,7 +1070,6 @@ html[data-theme=dark] #home .contact-cards .contact-label,html[data-theme=dark] 
 }
 </style>
 <style>
-/* [S9-1] 증명사진: 배너 글자 높이(역할 줄~연락처 카드)에 맞춰 키우고, 연락처 카드처럼 둥글게 */
 #home .portrait-frame{border:1px solid #e3d3c3;border-radius:12px;overflow:hidden;background:#fffaf4}
 #home .portrait-frame img{border-radius:0}
 @media screen and (min-width:701px){
@@ -1098,7 +1085,6 @@ html[data-theme=dark] #home .portrait-frame{border-color:#464647}
 }
 </style>
 <style>
-/* [S12-1] GitHub·YouTube 주소 글자는 링크로 열기 (복사는 옆 복사 아이콘) */
 #home .contact-cards a.contact-value{cursor:pointer;text-decoration:none;display:block;font-size:15px;font-weight:700;color:#47392f;white-space:nowrap}
 html[data-theme=dark] #home .contact-cards a.contact-value{color:#eee9e2}
 @media screen and (max-width:670px){#home .contact-cards a.contact-value{white-space:normal;overflow-wrap:anywhere}}
@@ -1106,7 +1092,6 @@ html[data-theme=dark] #home .contact-cards a.contact-value{color:#eee9e2}
 #home .contact-cards a.contact-value:hover{text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>
-/* [S13-1] 연락처 카드를 보내 준 그림처럼: 평평한 아이콘 칸, 테두리 있는 복사 버튼, 링크 글자 뒤 ↗, 복사되면 초록색 「복사됨」 */
 #home .contact-cards a.contact-icon{border:0;box-shadow:none;background:#f3e4d6}
 #home .contact-cards a.contact-icon:hover{background:#ead4c0;transform:none;box-shadow:none}
 #home .contact-cards a.contact-icon:active{transform:scale(.96)}
@@ -1126,7 +1111,6 @@ html[data-theme=dark] #home .contact-label.is-copied .contact-label-text{color:#
 html[data-theme=dark] #home .contact-arrow{color:#c4b2a2}
 </style>
 <style>
-/* [S17-1] 자기소개서 목록 전체를 하나의 링크로: 1~4는 미리 보기, 어디를 눌러도 #story로 이동 */
 #home a.home-menu-panel{display:block;text-decoration:none;color:#47392f;cursor:pointer}
 #home .home-story-list{margin:0;padding:0;list-style:none}
 #home .home-story-item{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px}
@@ -1141,7 +1125,6 @@ html[data-theme=dark] #home .home-menu-more{border-top-color:#464647;color:#e9c9
 @media print{#home .home-story-item{padding:1mm 2mm;gap:3mm}#home .home-menu-more{font-size:8.5pt;padding:1.5mm 2mm 0;margin-top:1mm}}
 </style>
 <style>
-/* [S20-1] 자기소개서 목록 높이를 포트폴리오 목록 높이에 맞추고, 남는 높이만큼 항목 사이 간격을 넓힘 */
 #home a.home-menu-panel{flex-direction:column}
 #home .home-story-list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 @media screen and (min-width:671px){
@@ -1155,6 +1138,12 @@ html[data-theme=dark] #home .home-menu-more{border-top-color:#464647;color:#e9c9
   #home a.home-menu-panel{display:flex}
 }
 </style>
+<style>
+#home .home-item-arrow{margin-left:6px;font-size:.85em;font-weight:500;color:#8a6d5c}
+html[data-theme=dark] #home .home-item-arrow{color:#c4b2a2}
+@media print{#home .contact-cards .copy-btn{display:none!important}}
+#home .home-menu-more{border-top:0}
+</style>
 </head>
 <body class="layout-sidebar">
   <a class="skip-link" href="#main-content">본문으로 이동</a>
@@ -1166,7 +1155,6 @@ html[data-theme=dark] #home .home-menu-more{border-top-color:#464647;color:#e9c9
 <div class="intro-inner"><div class="intro-name-block"><p class="intro-role"><span class="unity-label"><i class="mark mark-unity" aria-hidden="true"></i>Unity</span> 클라이언트 프로그래머</p>
 <h1 id="intro-name">하재헌</h1>
 <p class="intro-summary"><span>기능이 어떻게 동작할지 고민하고,</span> <strong>플레이어에게 어떻게 다가갈지 생각합니다.</strong></p>
-<!-- [S6-1] 연락처 카드: 아이콘은 링크, 주소 글자와 복사 아이콘은 복사 -->
 <div class="intro-contacts contact-cards">
 <div class="contact-card"><a class="contact-icon" href="https://github.com/HaJaeHeon" target="_blank" rel="noopener" aria-label="GitHub 열기" title="GitHub 열기"><i class="mark mark-git" aria-hidden="true"></i></a><div class="contact-text"><span class="contact-label"><span class="contact-label-text">GitHub</span><button type="button" class="copy-btn" data-copy="https://github.com/HaJaeHeon" aria-label="GitHub 주소 복사" title="복사"><svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="icon-done" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></span><a class="contact-value is-link" href="https://github.com/HaJaeHeon" target="_blank" rel="noopener" title="새 탭에서 열기">github.com/HaJaeHeon<span class="contact-arrow" aria-hidden="true">↗</span></a></div></div>
 <div class="contact-card"><a class="contact-icon" href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener" aria-label="YouTube 열기" title="YouTube 열기"><i class="mark mark-yt" aria-hidden="true"></i></a><div class="contact-text"><span class="contact-label"><span class="contact-label-text">YouTube</span><button type="button" class="copy-btn" data-copy="https://www.youtube.com/@HaJaeHeon-u1b" aria-label="YouTube 주소 복사" title="복사"><svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="icon-done" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></span><a class="contact-value is-link" href="https://www.youtube.com/@HaJaeHeon-u1b" target="_blank" rel="noopener" title="새 탭에서 열기">youtube.com/@HaJaeHeon-u1b<span class="contact-arrow" aria-hidden="true">↗</span></a></div></div>
@@ -1194,11 +1182,10 @@ html[data-theme=dark] #home .home-menu-more{border-top-color:#464647;color:#e9c9
           </div>
         </dl>
 
-        <!-- [S3-6] (S17: 자기소개서 목록은 하나의 링크로 묶음) 포트폴리오·자기소개서 작은 버튼 + 마우스를 올리면 세로 목록 펼치기 -->
         <div class="home-links">
           <div class="home-menu">
             <button type="button" class="home-menu-btn" aria-expanded="false" aria-controls="home-menu-work">포트폴리오 <span aria-hidden="true">▾</span></button>
-            <ul class="home-menu-list" id="home-menu-work"><li><a href="https://hajaeheon.github.io/#project-1" target="hajaeheon-detail" rel="noopener"><i class="home-thumb cover-1" aria-hidden="true"></i><span><b>Pomunculus</b><small>팀 프로젝트 · 5명 · 5주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-3" target="hajaeheon-detail" rel="noopener"><i class="home-thumb cover-3" aria-hidden="true"></i><span><b>IMarble</b><small>개인 프로젝트 · 1명 · 2주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-2" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-2" aria-hidden="true"></i><span><b>Last Magician</b><small>팀 미니 프로젝트 · 3명 · 1주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-4" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-4" aria-hidden="true"></i><span><b>UDTT Tower Company</b><small>팀 네트워크 프로젝트 · 3명 · 2주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-5" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-5" aria-hidden="true"></i><span><b>Top Simulator</b><small>개인 VR 미니 프로젝트 · 1명 · 1주</small></span></a></li></ul>
+            <ul class="home-menu-list" id="home-menu-work"><li><a href="https://hajaeheon.github.io/#project-1" target="hajaeheon-detail" rel="noopener"><i class="home-thumb cover-1" aria-hidden="true"></i><span><b>Pomunculus<span class="home-item-arrow" aria-hidden="true">↗</span></b><small>팀 프로젝트 · 5명 · 5주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-3" target="hajaeheon-detail" rel="noopener"><i class="home-thumb cover-3" aria-hidden="true"></i><span><b>IMarble<span class="home-item-arrow" aria-hidden="true">↗</span></b><small>개인 프로젝트 · 1명 · 2주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-2" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-2" aria-hidden="true"></i><span><b>Last Magician<span class="home-item-arrow" aria-hidden="true">↗</span></b><small>팀 미니 프로젝트 · 3명 · 1주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-4" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-4" aria-hidden="true"></i><span><b>UDTT Tower Company<span class="home-item-arrow" aria-hidden="true">↗</span></b><small>팀 네트워크 프로젝트 · 3명 · 2주</small></span></a></li><li><a href="https://hajaeheon.github.io/#project-5" target="hajaeheon-detail" rel="noopener"><i class="home-thumb art-5" aria-hidden="true"></i><span><b>Top Simulator<span class="home-item-arrow" aria-hidden="true">↗</span></b><small>개인 VR 미니 프로젝트 · 1명 · 1주</small></span></a></li></ul>
           </div>
           <div class="home-menu">
             <button type="button" class="home-menu-btn" aria-expanded="false" aria-controls="home-menu-story">자기소개서 <span aria-hidden="true">▾</span></button>
@@ -1335,7 +1322,6 @@ galleryRoute();addEventListener('hashchange',galleryRoute);
  show();
 })();
 </script><script>
-/* 홈 연락처 복사 버튼 */
 document.querySelectorAll('#home .copy-btn').forEach(btn => {
   btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
@@ -1357,7 +1343,6 @@ document.querySelectorAll('#home .copy-btn').forEach(btn => {
 });
 </script>
 <script>
-// [S3-8] 버튼을 누르면 목록 열고 닫기 (터치 화면용), 바깥을 누르거나 Esc를 누르면 닫기
 (() => {
   const menus = [...document.querySelectorAll('#home .home-menu')];
   function close(except) { for (const m of menus) if (m !== except) { m.classList.remove('is-open'); m.querySelector('.home-menu-btn').setAttribute('aria-expanded', 'false'); } }
@@ -1370,11 +1355,9 @@ document.querySelectorAll('#home .copy-btn').forEach(btn => {
 })();
 </script>
 <script>
-// [S6-3] (S12에서 복사용 글자만 대상으로 바꿈) 주소 글자를 누르면 옆 복사 아이콘을 누른 것과 같게 처리 (복사 + ✓ 표시)
 document.querySelectorAll('#home button.contact-value').forEach(v => v.addEventListener('click', () => v.closest('.contact-card').querySelector('.copy-btn').click()));
 </script>
 <script>
-// [S13-2] 복사되면 라벨 글자를 1.5초 동안 「복사됨」(실패하면 「복사 실패」)으로 바꾸기
 document.querySelectorAll('#home .contact-cards .copy-btn').forEach(btn => {
   const label = btn.closest('.contact-label'), text = label.querySelector('.contact-label-text'), name = text.textContent;
   btn.addEventListener('click', () => setTimeout(() => {
@@ -1388,7 +1371,6 @@ document.querySelectorAll('#home .contact-cards .copy-btn').forEach(btn => {
 });
 </script>
 <script>
-// [S20-2] 포트폴리오 목록의 실제 높이를 재서 자기소개서 목록 최소 높이로 쓰기 (글꼴·화면이 달라도 맞춤)
 (() => {
   const work = document.getElementById('home-menu-work'), home = document.getElementById('home');
   if (!work || !home) return;
