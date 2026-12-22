@@ -993,6 +993,60 @@ html[data-theme=dark] .row-links a{background:#25272a;color:#ede3d8;border-color
 }
 </style>
 <style>
+/* [11] PDF 저장 버튼 (다크 모드 버튼 옆) */
+.float-tools{position:fixed;left:12px;bottom:12px;z-index:1001;display:flex;gap:5px}
+.float-tools #theme-switch{position:static}
+#print-site{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #c6b9ad;border-radius:8px;background:#fffaf4;color:#47392f;font:600 13px/1.4 var(--portfolio-font);cursor:pointer}
+#print-site svg{width:15px;height:15px}
+#print-site:focus-visible{outline:3px solid #5988b1;outline-offset:2px}
+html[data-theme=dark] #print-site{background:#302e2b;color:#f5e8d9;border-color:#65594f}
+@media screen and (min-width:671px){.float-tools{left:27px;bottom:18px}}
+/* [13] 세로 PDF: 홈 외에는 2개씩 한 쪽에 (글자 축소) */
+@media print{
+  html.print-portrait #work .catalog{padding:7mm 9mm}
+  html.print-portrait #work .catalog h1{font-size:16pt;margin:0 0 2mm}
+  html.print-portrait .project-row{display:block;height:137mm;box-sizing:border-box;padding-block:4mm;overflow:hidden}
+  html.print-portrait .project-row:nth-child(2n+1){break-before:page}
+  html.print-portrait .project-row:first-child{break-before:auto;height:130mm}
+  html.print-portrait .project-row:nth-child(2){height:130mm}
+  html.print-portrait .project-row:nth-child(n+3){height:143mm}
+  html.print-portrait .project-row:nth-child(2n+1):not(:first-child){border-top:0;padding-top:8mm}
+  html.print-portrait .row-gallery{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2mm;align-items:start;max-width:162mm}
+  html.print-portrait .row-thumbs{grid-template-columns:1fr;gap:2mm;margin:0}
+  html.print-portrait .row-brief{display:grid;grid-template-columns:1.15fr 1fr;column-gap:6mm;align-items:start;margin-top:3mm}
+  html.print-portrait .row-brief>*{grid-column:1}
+  html.print-portrait .row-box{grid-column:2;grid-row:1/4;margin:0}
+  html.print-portrait .row-links{grid-column:2;grid-row:4;align-self:end}
+  html.print-portrait .row-brief h3{font-size:14pt;margin:0 0 1.5mm}
+  html.print-portrait .row-meta{font-size:7.5pt;margin:0 0 2.5mm}
+  html.print-portrait .row-lead{font-size:9pt;line-height:1.55;margin:0 0 2.5mm}
+  html.print-portrait .row-points{font-size:8.5pt;line-height:1.5;margin:0;padding-left:4mm}
+  html.print-portrait .row-points li+li{margin-top:1mm}
+  html.print-portrait .row-box{padding:3mm 4mm}
+  html.print-portrait .row-box-title{font-size:9pt}
+  html.print-portrait .row-box p{font-size:8.5pt;line-height:1.55}
+  html.print-portrait .row-links{gap:1.5mm}
+  html.print-portrait .row-links a{font-size:7.5pt;padding:1mm 2.5mm}
+  html.print-portrait #story .letter-page+.letter-page{break-before:auto}
+  html.print-portrait #story .letter-page:nth-child(3){break-before:page}
+  html.print-portrait #story .letter-page:nth-child(2n) .letter-head{display:none}
+  html.print-portrait #story .letter-page:nth-child(2n){margin-top:6mm;padding-top:5mm;border-top:.3mm solid #d8c8b8}
+  html.print-portrait #story .letter-pair p{font-size:9pt;line-height:1.55}
+  html.print-portrait #story .letter-pair p+p{margin-top:1.8mm}
+  html.print-portrait #story .letter-pair h4{font-size:11.5pt;margin:0 0 2.5mm}
+  html.print-portrait #story .letter-pair h3{font-size:8.5pt;margin:0 0 1mm}
+  html.print-portrait #story .letter-page{break-inside:auto}
+}
+/* [12] PDF 방향 선택 메뉴 */
+.float-tools{flex-wrap:wrap}
+.pdf-menu{position:absolute;left:0;bottom:calc(100% + 6px);display:grid;gap:2px;min-width:132px;padding:4px;border:1px solid #c6b9ad;border-radius:8px;background:#fffaf4;box-shadow:0 4px 14px #0002}
+.pdf-menu[hidden]{display:none}
+.pdf-menu button{padding:7px 10px;border:0;border-radius:6px;background:transparent;color:#47392f;font:600 13px/1.4 var(--portfolio-font);text-align:left;cursor:pointer}
+.pdf-menu button:hover,.pdf-menu button:focus-visible{background:#efe1d3;outline:none}
+html[data-theme=dark] .pdf-menu{background:#302e2b;border-color:#65594f}
+html[data-theme=dark] .pdf-menu button{color:#f5e8d9}
+html[data-theme=dark] .pdf-menu button:hover,html[data-theme=dark] .pdf-menu button:focus-visible{background:#45403b}
+@media print{.float-tools{display:none!important}}
 /* [10] 하단 바: PC에서는 보일 내용이 없으므로 숨김 (모바일은 GitHub·YouTube 표시) */
 @media screen and (min-width:671px){.site-footer{display:none}}
 /* [9] 홈 연락처 카드 (2×2), 증명사진 크기 */
@@ -1444,7 +1498,7 @@ galleryRoute();addEventListener('hashchange',galleryRoute);
    align(group);
  }
 })();
-</script><button id="theme-switch" type="button" aria-label="다크 모드" aria-pressed="false"><span aria-hidden="true">☾</span><span>다크 모드</span></button>
+</script><div class="float-tools"><button id="theme-switch" type="button" aria-label="다크 모드" aria-pressed="false"><span aria-hidden="true">☾</span><span>다크 모드</span></button><button id="print-site" type="button" aria-label="PDF로 저장" aria-haspopup="menu" aria-controls="pdf-menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg><span>PDF</span></button><div class="pdf-menu" id="pdf-menu" role="menu" aria-label="PDF 방향" hidden><button type="button" role="menuitem" data-orient="landscape">가로 (A4)</button><button type="button" role="menuitem" data-orient="portrait">세로 (A4)</button></div></div>
 <script>
 (() => {
  const button = document.getElementById('theme-switch');
@@ -1485,6 +1539,30 @@ document.querySelectorAll('#home .copy-btn').forEach(btn => {
   });
 });
 </script><script>
+// [11] PDF 저장 버튼 + [12] 가로·세로 선택
+(() => {
+  const button = document.getElementById('print-site');
+  const menu = document.getElementById('pdf-menu');
+  const pageStyle = document.createElement('style');
+  document.head.append(pageStyle);
+  function setMenu(open) {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  button.addEventListener('click', event => { event.stopPropagation(); setMenu(menu.hidden); });
+  for (const item of menu.querySelectorAll('[data-orient]')) {
+    item.addEventListener('click', () => {
+      const size = 'A4 ' + item.dataset.orient;
+      document.documentElement.classList.toggle('print-portrait', item.dataset.orient === 'portrait');
+      pageStyle.textContent = item.dataset.orient === 'portrait' ? '@page{size:' + size + '}@page portfolio{size:' + size + '}@page letterSheet{size:' + size + '}' : '';
+      setMenu(false);
+      window.print();
+    });
+  }
+  addEventListener('afterprint', () => { pageStyle.textContent = ''; document.documentElement.classList.remove('print-portrait'); });
+  document.addEventListener('click', event => { if (!menu.hidden && !menu.contains(event.target)) setMenu(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+})();
 // [6] 포트폴리오 하위 목록 접기·펼치기
 (() => {
   const nav = document.querySelector('.nav-links');
