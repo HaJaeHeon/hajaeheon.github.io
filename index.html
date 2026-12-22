@@ -629,7 +629,6 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
  .local-editor .image-controls{max-width:100%}
 }
 </style><style>
-/* Keep each original frame visible over a softly extended backdrop. */
 #home .card-cover, #work .card-cover, #work .hero-panel, .project-detail .stage {
   --art: var(--project-art, var(--pomunculus-art));
   position: relative;
@@ -886,10 +885,8 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
 }
 </style>
 <style>
-/* 홈 하단(학력·대표 프로젝트)의 오른쪽 끝을 상단 증명사진 오른쪽 끝에 맞춤 */
 @media screen and (min-width:701px) {
   #home {--home-photo-w:clamp(150px,21vw,240px);--home-gap:clamp(22px,5vw,84px)}
-  /* 사진 높이를 왼쪽 글자 묶음(직무~연락처) 높이에 맞춤 */
   #home .portrait-frame {width:var(--home-photo-w);align-self:stretch;contain:size;overflow:hidden}
   #home .portrait-frame img {height:100%;object-fit:cover;object-position:50% 20%}
   #home .landing {width:100%;max-width:none}
@@ -898,7 +895,6 @@ html[data-theme=dark] #theme-switch{background:#302e2b;color:#f5e8d9;border-colo
 @media screen and (min-width:901px) {
   #home {--home-photo-w:clamp(150px,21vw,240px)}
 }
-/* 홈 연락처 2×2 타일 (큰 아이콘: 링크 열기 / 복사 버튼: 복사 / 주소: 링크 열기, 이메일·전화: 복사) */
 #home .intro-contacts.contact-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:600px;line-height:1.3;font-size:13px;border:0}
 #home .contact-grid .contact-tile {display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px 6px 6px;background:#fffaf4;border:1px solid #dccbbb;border-radius:10px;box-shadow:0 1px 2px rgba(80,55,35,.06)}
 #home .contact-grid .tile-icon {display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:8px;background:#f1e4d6;transition:background .15s,transform .15s}
@@ -946,7 +942,6 @@ html[data-theme=dark] #home .contact-grid .contact-tile.is-copied .tile-name {co
   #home .contact-grid .tile-icon .mark {width:4.5mm;height:4.5mm}
   #home .contact-grid .tile-copy-btn {display:none}
 }
-/* 좌측 메뉴: 포트폴리오 하위 프로젝트 목록 */
 .layout-sidebar .nav-group-head {display:flex;align-items:center;gap:2px}
 .layout-sidebar .nav-group-head > a {flex:1}
 .layout-sidebar .nav-toggle {display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;margin:0;color:#8a6a55;background:none;border:0;border-radius:6px;cursor:pointer;transition:background .15s}
@@ -2463,7 +2458,6 @@ galleryRoute();addEventListener('hashchange',galleryRoute);
  show();
 })();
 </script><script>
-/* 홈 연락처 타일: 복사 버튼, 이메일·전화 글자를 누르면 복사 */
 document.querySelectorAll('#home .contact-tile [data-copy]').forEach(btn => {
   btn.addEventListener('click', async () => {
     const tile = btn.closest('.contact-tile');
@@ -2487,7 +2481,6 @@ document.querySelectorAll('#home .contact-tile [data-copy]').forEach(btn => {
   });
 });
 </script><script>
-/* 좌측 메뉴: 포트폴리오 하위 목록 접기/펼치기와 현재 프로젝트 표시 */
 (() => {
   const group = document.querySelector('.nav-group');
   if (!group) return;
@@ -2498,7 +2491,6 @@ document.querySelectorAll('#home .contact-tile [data-copy]').forEach(btn => {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? '프로젝트 목록 접기' : '프로젝트 목록 펼치기');
   };
-  /* 세로가 짧은 화면에서는 처음에 접어 두어 아래 연락처 링크가 가려지지 않게 함 */
   const roomy = () => innerHeight >= 720;
   let userToggled = false;
   setOpen(roomy());
